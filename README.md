@@ -47,15 +47,14 @@ pip install -r requirements.txt
 ## How to Run:
 To reproduce the results, run the notebooks in the following order: 
 
-1. `balanced-sampler.ipynb`: Requires the raw `datasets/news_cleaned_2018_02_13.csv` file to be placed in the directory. This will output `news_sample_balanced.csv`.
+1. `01_balanced_sampler.ipynb`: Requires the raw `datasets/news_cleaned_2018_02_13.csv` file to be placed in the directory. This will output `news_sample_balanced.csv` in the `datasets/` directory.
 
-2. `data-audit.ipynb` outputs `audited-data.csv`.
+2. `02_data-audit.ipynb` is the data audit carried out on `news_sample_balanced.csv`. This is a read-only notebook.
 
-3. `preprocessing.ipynb` loads `audited-data.csv` and evaluates the baseline model.
+3. `03_preprocessing.ipynb` carries out data cleaning and preprocessing steps listed in the data audit It outputs 4 CSVs after splitting the dataset: `X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv`.
 
-Todo:
+4. `04_model_comparison.ipynb` reads `X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv` and encodes the data for training with Logistic Regression, Decision Tree and Random Forest models. The models are trained, and their performances are compared using accuracy, precision, recall and macro-F1 scores as the evaluation metrics. 
 
-- Draft final  report
-- Clean up the notebooks
-- Refactor repetitive code
-- Record 5 minute demonstration video
+5. `05_type_classification_wordclouds.ipynb` was used for error analysis across the class labels based on the confusion matrix results, and outputs word clouds for all 12 classes which is saved in `visuals/multiclass-wordclouds.png`. 
+
+**Note:** I've included the notebook I used for hyperparameter tuning in the submission but I haven't pre-loaded it prior to submission due to the long loading time (>3 hours). Running this notebook isn't necessary as I've included the best results I found in `04_model_comparison.ipynb`.
