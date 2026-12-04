@@ -2,8 +2,6 @@
 
 The purpose of this project is to develop multi-classification models trained on data from the [Fake News Corpus](https://github.com/several27/FakeNewsCorpus) to determine whether multiclassification models can distinguish article types based on their content (e.g. fake, satire, bias, conspiracy).
 
-**Do note that this is an ongoing project, and the work you see here is still in progress.**
-
 **Target Variable:** `type` (multi-class classification with 12 classes)
 **Input Features:** `title` and `content`
 
